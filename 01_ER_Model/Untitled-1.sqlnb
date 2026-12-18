@@ -1,0 +1,249 @@
+saveOutputs: false
+cells:
+  - kind: 2
+    value: "CREATE USER DBMSLAB1 IDENTIFIED BY Lab12345;\r
+
+      \r
+
+      GRANT CREATE SESSION,\r
+
+      \      CREATE TABLE,\r
+
+      \      CREATE VIEW,\r
+
+      \      CREATE SEQUENCE,\r
+
+      \      CREATE PROCEDURE,\r
+
+      \      CREATE TRIGGER,\r
+
+      \      CREATE TYPE\r
+
+      TO DBMSLAB1;\r
+
+      \r
+
+      ALTER USER DBMSLAB1 QUOTA UNLIMITED ON USERS;"
+    languageId: oracle-sql
+  - kind: 2
+    value: "SELECT USERNAME, ACCOUNT_STATUS, CREATED\r
+
+      FROM DBA_USERS\r
+
+      ORDER BY USERNAME;"
+    languageId: oracle-sql
+  - kind: 2
+    value: "\r
+
+      -- DBMS LAB: College Management Database\r
+
+      \r
+
+      -- 1. Department Table\r
+
+      CREATE TABLE DEPARTMENT (\r
+
+      \    DEPT_ID NUMBER PRIMARY KEY,\r
+
+      \    DEPT_NAME VARCHAR2(50) NOT NULL,\r
+
+      \    LOCATION VARCHAR2(50)\r
+
+      );\r
+
+      \r
+
+      -- 2. Student Table\r
+
+      CREATE TABLE STUDENT (\r
+
+      \    STUDENT_ID NUMBER PRIMARY KEY,\r
+
+      \    STUDENT_NAME VARCHAR2(100) NOT NULL,\r
+
+      \    GENDER VARCHAR2(10),\r
+
+      \    DOB DATE,\r
+
+      \    EMAIL VARCHAR2(100) UNIQUE,\r
+
+      \    DEPT_ID NUMBER,\r
+
+      \    CONSTRAINT FK_STUDENT_DEPT\r
+
+      \        FOREIGN KEY (DEPT_ID)\r
+
+      \        REFERENCES DEPARTMENT(DEPT_ID)\r
+
+      );\r
+
+      \r
+
+      -- 3. Faculty Table\r
+
+      CREATE TABLE FACULTY (\r
+
+      \    FACULTY_ID NUMBER PRIMARY KEY,\r
+
+      \    FACULTY_NAME VARCHAR2(100) NOT NULL,\r
+
+      \    EMAIL VARCHAR2(100) UNIQUE,\r
+
+      \    DEPT_ID NUMBER,\r
+
+      \    CONSTRAINT FK_FACULTY_DEPT\r
+
+      \        FOREIGN KEY (DEPT_ID)\r
+
+      \        REFERENCES DEPARTMENT(DEPT_ID)\r
+
+      );\r
+
+      \r
+
+      -- 4. Course Table\r
+
+      CREATE TABLE COURSE (\r
+
+      \    COURSE_ID NUMBER PRIMARY KEY,\r
+
+      \    COURSE_NAME VARCHAR2(100) NOT NULL,\r
+
+      \    CREDITS NUMBER(2),\r
+
+      \    DEPT_ID NUMBER,\r
+
+      \    CONSTRAINT FK_COURSE_DEPT\r
+
+      \        FOREIGN KEY (DEPT_ID)\r
+
+      \        REFERENCES DEPARTMENT(DEPT_ID)\r
+
+      );\r
+
+      \r
+
+      -- 5. Enrollment Table\r
+
+      CREATE TABLE ENROLLMENT (\r
+
+      \    ENROLL_ID NUMBER PRIMARY KEY,\r
+
+      \    STUDENT_ID NUMBER,\r
+
+      \    COURSE_ID NUMBER,\r
+
+      \    ENROLL_DATE DATE DEFAULT SYSDATE,\r
+
+      \    MARKS NUMBER(5,2),\r
+
+      \    CONSTRAINT FK_ENROLL_STUDENT\r
+
+      \        FOREIGN KEY (STUDENT_ID)\r
+
+      \        REFERENCES STUDENT(STUDENT_ID),\r
+
+      \    CONSTRAINT FK_ENROLL_COURSE\r
+
+      \        FOREIGN KEY (COURSE_ID)\r
+
+      \        REFERENCES COURSE(COURSE_ID)\r
+
+      );\r\n"
+    languageId: oracle-sql
+  - kind: 2
+    value: "\r
+
+      -- Department data\r
+
+      INSERT INTO DEPARTMENT VALUES (10, 'CSE', 'Block A');\r
+
+      INSERT INTO DEPARTMENT VALUES (20, 'ECE', 'Block B');\r
+
+      INSERT INTO DEPARTMENT VALUES (30, 'IT', 'Block C');\r
+
+      \r
+
+      -- Student data\r
+
+      INSERT INTO STUDENT VALUES\r
+
+      (101, 'Arun', 'Male', DATE '2004-05-10', 'arun@gmail.com', 10);\r
+
+      \r
+
+      INSERT INTO STUDENT VALUES\r
+
+      (102, 'Priya', 'Female', DATE '2004-08-15', 'priya@gmail.com', 10);\r
+
+      \r
+
+      INSERT INTO STUDENT VALUES\r
+
+      (103, 'Kiran', 'Male', DATE '2003-12-20', 'kiran@gmail.com', 20);\r
+
+      \r
+
+      -- Faculty data\r
+
+      INSERT INTO FACULTY VALUES\r
+
+      (501, 'Ramesh', 'ramesh@gmail.com', 10);\r
+
+      \r
+
+      INSERT INTO FACULTY VALUES\r
+
+      (502, 'Suresh', 'suresh@gmail.com', 20);\r
+
+      \r
+
+      -- Course data\r
+
+      INSERT INTO COURSE VALUES (301, 'DBMS', 4, 10);\r
+
+      INSERT INTO COURSE VALUES (302, 'Machine Learning', 3, 10);\r
+
+      INSERT INTO COURSE VALUES (303, 'Computer Networks', 3, 20);\r
+
+      \r
+
+      -- Enrollment data\r
+
+      INSERT INTO ENROLLMENT VALUES\r
+
+      (1, 101, 301, SYSDATE, 85);\r
+
+      \r
+
+      INSERT INTO ENROLLMENT VALUES\r
+
+      (2, 102, 301, SYSDATE, 92);\r
+
+      \r
+
+      INSERT INTO ENROLLMENT VALUES\r
+
+      (3, 103, 303, SYSDATE, 78);\r
+
+      \r
+
+      COMMIT;\r\n"
+    languageId: oracle-sql
+  - kind: 2
+    value: "SELECT TABLE_NAME\r
+
+      FROM USER_TABLES\r
+
+      ORDER BY TABLE_NAME;"
+    languageId: oracle-sql
+  - kind: 2
+    value: "SELECT TABLE_NAME\r
+
+      FROM USER_TABLES\r
+
+      ORDER BY TABLE_NAME;"
+    languageId: oracle-sql
+  - kind: 2
+    value: ""
+    languageId: oracle-sql

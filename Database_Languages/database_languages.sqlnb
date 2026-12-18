@@ -1,0 +1,70 @@
+saveOutputs: false
+cells:
+  - kind: 2
+    value: truncate table Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: drop table Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: "create table Students (\r
+
+      \    student_id INT PRIMARY KEY,\r
+
+      \    student_name VARCHAR(50),\r
+
+      \    email VARCHAR(100) UNIQUE,\r
+
+      \    phone_number VARCHAR(15),\r
+
+      \    enrollment_date DATE\r
+
+      );"
+    languageId: oracle-sql
+  - kind: 2
+    value: "alter table Students\r
+
+      add department_id INT;"
+    languageId: oracle-sql
+  - kind: 2
+    value: desc Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: "Insert into Students (student_id, student_name, email, phone_number,
+      enrollment_date, department_id)\r
+
+      values (1, 'John Doe', 'john.doe@example.com', '123-456-7890',
+      date'2023-09-01', 1);"
+    languageId: oracle-sql
+  - kind: 2
+    value: "INSERT INTO Students (student_id, student_name, email, phone_number,
+      enrollment_date, department_id)\r
+
+      VALUES (2, 'Jane Smith', 'jane.smith@example.com', '098-765-4321',
+      date'2023-09-01', 1);"
+    languageId: oracle-sql
+  - kind: 2
+    value: "Insert into Students (student_id, student_name, email, phone_number,
+      enrollment_date, department_id)\r
+
+      values (3, 'vinod', 'vinod@example.com', '123-456-7890', date'2023-09-01',
+      1);"
+    languageId: oracle-sql
+  - kind: 2
+    value: select * from Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: truncate table Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: desc Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: drop table Students;
+    languageId: oracle-sql
+  - kind: 2
+    value: desc students;
+    languageId: oracle-sql
+  - kind: 2
+    value: select * from Students;
+    languageId: oracle-sql

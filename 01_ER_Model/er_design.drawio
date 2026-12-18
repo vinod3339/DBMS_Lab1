@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="P1AKmp1egM8Zaa_1_egd" name="Page-1">
-        <mxGraphModel dx="1654" dy="352" grid="1" gridSize="9" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+        <mxGraphModel dx="1929" dy="500" grid="1" gridSize="9" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -63,6 +63,24 @@
                 </mxCell>
                 <mxCell id="lRoS0Q9R7LB32qJWcIMF-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;fontStyle=20;" value="Attribute" vertex="1">
                     <mxGeometry height="40" width="100" x="342" y="189" as="geometry"/>
+                </mxCell>
+                <mxCell id="RyFkUEJHhMXG6K3Q9fPU-1" parent="1" style="shape=ext;margin=3;double=1;whiteSpace=wrap;html=1;align=center;" value="Entity" vertex="1">
+                    <mxGeometry height="40" width="100" x="594" y="27" as="geometry"/>
+                </mxCell>
+                <mxCell id="RyFkUEJHhMXG6K3Q9fPU-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="Attribute" vertex="1">
+                    <mxGeometry height="40" width="100" x="576" y="251" as="geometry"/>
+                </mxCell>
+                <mxCell id="RyFkUEJHhMXG6K3Q9fPU-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;fontStyle=4;" value="Attribute" vertex="1">
+                    <mxGeometry height="40" width="100" x="460" y="405" as="geometry"/>
+                </mxCell>
+                <mxCell id="RyFkUEJHhMXG6K3Q9fPU-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;dashed=1;" value="Attribute" vertex="1">
+                    <mxGeometry height="40" width="100" x="162" y="445" as="geometry"/>
+                </mxCell>
+                <mxCell id="RyFkUEJHhMXG6K3Q9fPU-5" parent="1" style="ellipse;shape=doubleEllipse;margin=3;whiteSpace=wrap;html=1;align=center;" value="Attribute" vertex="1">
+                    <mxGeometry height="40" width="100" x="-45" y="378" as="geometry"/>
+                </mxCell>
+                <mxCell id="RyFkUEJHhMXG6K3Q9fPU-6" parent="1" style="shape=rhombus;perimeter=rhombusPerimeter;whiteSpace=wrap;html=1;align=center;" value="Relationship" vertex="1">
+                    <mxGeometry height="60" width="120" x="-90" y="241" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
