@@ -1,6 +1,6 @@
-CREATE TABLE food_items (
-    item_id INT PRIMARY KEY,
-    restaurant_id INT REFERENCES restaurants(restaurant_id),
-    item_name VARCHAR(100) NOT NULL,
-    price NUMERIC(10,2) CHECK (price > 0)
+CREATE TABLE order_items (
+    order_item_id INT PRIMARY KEY,
+    order_id INT REFERENCES orders(order_id),
+    item_id INT REFERENCES food_items(item_id),
+    quantity INT CHECK (quantity > 0)
 );
