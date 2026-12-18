@@ -57,10 +57,10 @@ cells:
     value: truncate table Students;
     languageId: oracle-sql
   - kind: 2
-    value: desc Students;
+    value: dCOUNT(*)esc Students;
     languageId: oracle-sql
   - kind: 2
-    value: drop table Students;
+    value: drop MAX(expr)table Students;
     languageId: oracle-sql
   - kind: 2
     value: desc students;
